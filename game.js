@@ -559,10 +559,12 @@ var BASE_TRAFFIC = 22;
 var BASE_CAP     = 40;
 var STAFF_COST   = 25;
 var STAFF_CAP    = 35;
-// Saves and achievements are stored locally for this browser.
-function saveKey(key) { return 'educool3.' + key; }
-var SAVE_KEY     = saveKey('bossOfTheBlock.save.v2');
-var PROGRESS_KEY = saveKey('bossOfTheBlock.progress.v1');
+// Saves and achievements belong to the user signed into this tab.
+function accountKey(key) {
+  return typeof window !== 'undefined' && window.AppAuth ? window.AppAuth.storageKey(key) : key;
+}
+var SAVE_KEY     = accountKey('educool3.bossOfTheBlock.save.v2');
+var PROGRESS_KEY = accountKey('educool3.bossOfTheBlock.progress.v1');
 
 /* ───────────────────────────── helpers ───────────────────────────── */
 
@@ -1046,7 +1048,7 @@ function recordProgress(modeId, won, cash) {
 var chosenDiff = 'easy';
 var chosenMode = 'street';
 
-var WORLD_KEY = saveKey('bossOfTheBlock.world');
+var WORLD_KEY = accountKey('educool3.bossOfTheBlock.world');
 var chosenWorld = (function () {
   try { var w = localStorage.getItem(WORLD_KEY); if (w && MODE_GROUPS.indexOf(w) !== -1) return w; } catch (e) {}
   return MODE_GROUPS[0];

@@ -1,3 +1,5 @@
-admin/
 .claude/
 node_modules/
+
+*credentials.private*
+*token.private*
